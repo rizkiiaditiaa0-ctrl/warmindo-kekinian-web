@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Proposal Penawaran — Web Pemesanan &amp; Kasir All-In</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 10mm 12mm 10mm 12mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    :root {
+      --espresso: #1E130D;
+      --espresso-soft: #2E1E15;
+      --gold: #D99A1E;
+      --gold-light: #FDF4DE;
+      --gold-border: #EED08A;
+      --crimson: #B4382A;
+      --crimson-light: #FCEEEB;
+      --cream: #FAF6F0;
+      --ink: #231914;
+      --muted: #6A584D;
+      --line: #E5DBD0;
+      --green: #1B7A4B;
+      --green-light: #E9F6EF;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-size: 9.2pt;
+      line-height: 1.42;
+      color: var(--ink);
+      background: #FFFFFF;
+    }
+
+    .page {
+      width: 100%;
+      position: relative;
+    }
+
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    /* HEADER */
+    .hero {
+      background: linear-gradient(135deg, #1A100B 0%, #312016 65%, #472816 100%);
+      color: #FFF7EC;
+      border-radius: 14px;
+      padding: 13px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 4px solid var(--gold);
+      margin-bottom: 9px;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .hero-logo {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(245, 183, 49, 0.45);
+      border-radius: 10px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #F6C85A;
+      margin-bottom: 3px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 16.5pt;
+      line-height: 1.18;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .hero-sub {
+      margin: 4px 0 0;
+      font-size: 8.6pt;
+      color: #E7D8C7;
+    }
+
+    .hero-meta {
+      text-align: right;
+      font-size: 8pt;
+      color: #E7D8C7;
+      border-left: 1px solid rgba(255, 244, 230, 0.18);
+      padding-left: 14px;
+      flex-shrink: 0;
+      min-width: 155px;
+    }
+
+    .hero-meta strong {
+      color: #FFFFFF;
+      display: block;
+      font-size: 8.4pt;
+    }
+
+    .meta-row {
+      margin-bottom: 5px;
+    }
+
+    .meta-row:last-child {
+      margin-bottom: 0;
+    }
+
+    /* INFO BAR */
+    .parties {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 8px;
+    }
+
+    .party-box {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+
+    .party-label {
+      font-size: 7pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .party-val {
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .party-sub {
+      font-size: 8pt;
+      color: var(--muted);
+    }
+
+    /* KPI CARDS */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 9px;
+    }
+
+    .kpi-card {
+      border-radius: 11px;
+      padding: 8.5px 11px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+    }
+
+    .kpi-card.primary {
+      background: var(--gold-light);
+      border-color: var(--gold-border);
+    }
+
+    .kpi-card.soft {
+      background: var(--green-light);
+      border-color: #B7E1CA;
+    }
+
+    .kpi-title {
+      font-size: 7.2pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 14pt;
+      font-weight: 800;
+      color: var(--espresso);
+      margin: 2px 0 2px;
+      line-height: 1.15;
+    }
+
+    .kpi-note {
+      font-size: 7.6pt;
+      color: var(--muted);
+    }
+
+    /* SECTIONS */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.4pt;
+      font-weight: 800;
+      color: var(--espresso);
+      margin: 8px 0 6px;
+      padding-bottom: 3px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--espresso);
+      color: #F6C85A;
+      font-size: 8.5pt;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* FEATURE CARDS */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .feat-card {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 7px 10px;
+      background: #FFFFFF;
+      break-inside: avoid;
+    }
+
+    .feat-card.full {
+      grid-column: 1 / -1;
+      background: var(--cream);
+    }
+
+    .feat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .feat-title {
+      font-size: 9.2pt;
+      font-weight: 800;
+      color: var(--espresso);
+    }
+
+    .badge {
+      font-size: 6.8pt;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .badge-gold {
+      background: var(--gold-light);
+      color: #8A5D06;
+      border: 1px solid var(--gold-border);
+    }
+
+    .badge-crimson {
+      background: var(--crimson-light);
+      color: var(--crimson);
+      border: 1px solid #EDC2BC;
+    }
+
+    .badge-green {
+      background: var(--green-light);
+      color: var(--green);
+      border: 1px solid #B7E1CA;
+    }
+
+    .badge-dark {
+      background: #ECE4DB;
+      color: var(--espresso);
+      border: 1px solid #D5C8BA;
+    }
+
+    ul.clean {
+      margin: 0;
+      padding-left: 15px;
+    }
+
+    ul.clean li {
+      margin-bottom: 2.2px;
+      font-size: 8.15pt;
+      line-height: 1.34;
+      color: #342821;
+    }
+
+    ul.clean li:last-child {
+      margin-bottom: 0;
+    }
+
+    .note-strip {
+      margin-top: 6px;
+      padding: 6.5px 10px;
+      border-radius: 9px;
+      background: var(--crimson-light);
+      border-left: 4px solid var(--crimson);
+      font-size: 7.9pt;
+      color: #5C221A;
+    }
+
+    .info-strip {
+      margin-top: 6px;
+      padding: 6.5px 10px;
+      border-radius: 9px;
+      background: var(--gold-light);
+      border-left: 4px solid var(--gold);
+      font-size: 7.9pt;
+      color: #4D3609;
+    }
+
+    /* TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8pt;
+      margin-top: 4px;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    thead th {
+      background: var(--espresso);
+      color: #FFF6E8;
+      text-align: left;
+      padding: 7px 8px;
+      font-size: 7.4pt;
+      font-weight: 700;
+      letter-spacing: 0.25px;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    tbody td {
+      padding: 6.5px 8px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      line-height: 1.35;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: #FCF9F5;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 1px solid var(--espresso-soft);
+    }
+
+    .tag-dev {
+      color: #8A5D06;
+      font-weight: 700;
+    }
+
+    .tag-owner {
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    .tag-free {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* PAYMENT BOXES */
+    .pay-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .pay-box {
+      border-radius: 11px;
+      padding: 11px 13px;
+      border: 1.5px solid var(--gold-border);
+      background: var(--gold-light);
+      break-inside: avoid;
+    }
+
+    .pay-box.final {
+      background: var(--green-light);
+      border-color: #9AD3B4;
+    }
+
+    .pay-step {
+      font-size: 7.3pt;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #8A5D06;
+    }
+
+    .pay-box.final .pay-step {
+      color: var(--green);
+    }
+
+    .pay-amount {
+      font-size: 14.5pt;
+      font-weight: 800;
+      color: var(--espresso);
+      margin: 2px 0;
+    }
+
+    .pay-desc {
+      font-size: 8pt;
+      color: #3A2E26;
+      line-height: 1.35;
+    }
+
+    .bank-bar {
+      margin-top: 8px;
+      background: var(--cream);
+      border: 1px dashed #BFA995;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 8.2pt;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* TWO COLUMN INFO */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .mini-box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 11px;
+      background: #FFFFFF;
+      break-inside: avoid;
+    }
+
+    .mini-box h4 {
+      margin: 0 0 5px;
+      font-size: 8.6pt;
+      color: var(--espresso);
+      font-weight: 800;
+    }
+
+    /* FAQ STRIP */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 5px;
+    }
+
+    .faq-card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 7.7pt;
+      line-height: 1.36;
+    }
+
+    .faq-card > strong:first-child {
+      display: block;
+      font-size: 8.2pt;
+      color: var(--espresso);
+      margin-bottom: 3px;
+    }
+
+    /* SIGNATURE */
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .sig-box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-align: center;
+      background: #FCF9F5;
+    }
+
+    .sig-role {
+      font-size: 7.8pt;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .sig-space {
+      height: 46px;
+      border-bottom: 1px dashed #BFA995;
+      margin: 6px 14px 6px;
+    }
+
+    .sig-name {
+      font-size: 8.2pt;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+
+    /* MINI HEADER PAGE 2 */
+    .sub-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      font-size: 7.8pt;
+      color: var(--muted);
+    }
+
+    .sub-header strong {
+      color: var(--espresso);
+      font-size: 8.4pt;
+    }
+
+    .footer {
+      margin-top: 7px;
+      padding-top: 5px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.3pt;
+      color: var(--muted);
+    }
+
+    /* VISUAL STEPS */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .flow-item {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 7.5pt;
+      line-height: 1.32;
+    }
+
+    .flow-num {
+      font-size: 7pt;
+      font-weight: 800;
+      color: #8A5D06;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HALAMAN 1 ==================== -->
+  <div class="page">
+    <div class="hero">
+      <div class="hero-left">
+        <img class="hero-logo" src="../assets/logo-cutout.png" alt="Logo" />
+        <div>
+          <div class="eyebrow">Proposal Penawaran Resmi · Paket All-In</div>
+          <h1>Web Pemesanan &amp; Kasir Real-Time</h1>
+          <div class="hero-sub">Solusi digital lengkap untuk Warmindo / Kafe — Aplikasi Pelanggan, Kasir Dapur (Non-Struk), Dashboard Pemilik, Gambar Menu &amp; Video Intro</div>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-row">
+          <span>Nomor Penawaran</span>
+          <strong>#QTO-2026-001</strong>
+        </div>
+        <div class="meta-row">
+          <span>Tanggal</span>
+          <strong>24 Desember 2026</strong>
+        </div>
+        <div class="meta-row">
+          <span>Masa Berlaku</span>
+          <strong>14 Hari Kalender</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="parties">
+      <div class="party-box">
+        <div class="party-label">Ditujukan Kepada (Pemilik / Customer)</div>
+        <div class="party-val">Ssaem Lia / Warmindo Kekinian</div>
+        <div class="party-sub">WA: 085722630219</div>
+      </div>
+      <div class="party-box">
+        <div class="party-label">Diajukan Oleh (Developer)</div>
+        <div class="party-val">Rizki Aditia</div>
+        <div class="party-sub">WA / Telepon: 085289502033</div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card primary">
+        <div class="kpi-title">Harga Spesial Promo (Hemat Rp1.500.000!)</div>
+        <div style="font-size:8.6pt; color:var(--crimson); font-weight:700; text-decoration:line-through; margin-top:2px;">Harga Normal Rp3.500.000</div>
+        <div class="kpi-value" style="margin-top:0;">Rp2.000.000 <span style="font-size:7.6pt; font-weight:800; color:#FFFFFF; background:var(--crimson); padding:2px 6px; border-radius:99px; vertical-align:middle;">-43%</span></div>
+        <div class="kpi-note">Sekali bayar · <strong>FREE</strong> Domain thn ke-1, 30 foto menu, video intro &amp; bebas revisi!</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Mode Fitur Kasir</div>
+        <div class="kpi-value" style="font-size:12.2pt; padding-top:3px;">Real-Time Non-Struk</div>
+        <div class="kpi-note">Antrean live + notif suara (cetak struk opsional add-on)</div>
+      </div>
+      <div class="kpi-card soft">
+        <div class="kpi-title">Biaya Rutin Tahun ke-2+</div>
+        <div class="kpi-value" style="font-size:12pt; padding-top:3px;">Domain Saja</div>
+        <div class="kpi-note">± Rp150–250rb/thn (.com) · Hosting &amp; DB kuota gratis</div>
+      </div>
+    </div>
+
+    <div class="info-strip" style="margin-top:-2px; margin-bottom:6px; background:linear-gradient(90deg,#FFF3D6 0%,#FFE6E0 100%); border-left-color:var(--crimson); color:#4A1C15;">
+      <strong>PROMO SPESIAL WARMINDO KEKINIAN (Diskon dari Rp3.500.000 → Rp2.000.000):</strong>
+      Sudah termasuk <strong>FREE</strong> Generate 30 Gambar Menu · <strong>FREE</strong> Video Intro Animasi (HP &amp; Desktop) · <strong>FREE</strong> Domain Tahun ke-1 · <strong>FREE</strong> Setup Hosting &amp; Database Real-Time · <strong>FREE</strong> Bebas Revisi Gratis · <strong>FREE</strong> Panduan Pemakaian &amp; Garansi Bug 30 Hari!
+    </div>
+
+    <div class="section-title">
+      <span class="sec-num">1</span>
+      Rincian Fitur &amp; Layanan yang Didapatkan (Paket All-In)
+    </div>
+
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-head">
+          <span class="feat-title">A. Aplikasi Web Pelanggan</span>
+          <span class="badge badge-gold">Mobile-Friendly / PWA</span>
+        </div>
+        <ul class="clean">
+          <li><strong>Video intro animasi pembuka</strong> (versi HP &amp; desktop) + halaman sambutan &amp; login/profil pelanggan.</li>
+          <li><strong>Beranda interaktif:</strong> pencarian menu, filter kategori, &amp; <em>banner</em> promo yang bisa diganti kapan saja.</li>
+          <li><strong>Wheel Kategori &amp; Randomizer:</strong> roda menu interaktif dengan tombol pilih acak saat pelanggan bingung.</li>
+          <li><strong>Halaman Racik Menu:</strong> pilih level pedas 0–5, tambah topping, catatan khusus, &amp; jumlah pesanan.</li>
+          <li><strong>Favorit, Keranjang &amp; Checkout Hybrid:</strong> pembayaran lewat <strong>QRIS statis pemilik</strong> atau lanjut konfirmasi WhatsApp.</li>
+          <li><strong>Status Pesanan Live:</strong> pantau progres otomatis (<em>Diterima → Dimasak → Siap → Selesai</em>).</li>
+        </ul>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-head">
+          <span class="feat-title">B. Fitur Kasir &amp; Antrean Dapur</span>
+          <span class="badge badge-crimson">Non-Struk</span>
+        </div>
+        <ul class="clean">
+          <li><strong>Input Order Langsung (POS):</strong> catat pesanan <em>walk-in</em>, makan di tempat (<em>dine-in</em>), atau bungkus (<em>takeaway</em>).</li>
+          <li><strong>Antrean Real-Time Antar Perangkat:</strong> order dari HP pelanggan otomatis muncul di layar Kasir/Dapur tanpa <em>refresh</em>.</li>
+          <li><strong>Notifikasi Suara Otomatis:</strong> bunyi bel/notif saat pesanan baru masuk (selama layar kasir aktif).</li>
+          <li><strong>Kontrol Status &amp; Pembayaran:</strong> konfirmasi bayar (Cash / QRIS) dan ubah status pesanan langsung dari kasir.</li>
+          <li><strong>Akses Multi-Perangkat:</strong> cukup buka lewat link di HP, tablet, atau laptop (bisa di-install ke layar utama).</li>
+        </ul>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-head">
+          <span class="feat-title">C. Dashboard Pemilik (Owner)</span>
+          <span class="badge badge-dark">Kontrol Penuh</span>
+        </div>
+        <ul class="clean">
+          <li><strong>Ringkasan Penjualan:</strong> total penghasilan, jumlah transaksi hari ini, grafik penjualan 7 hari, &amp; menu terlaris.</li>
+          <li><strong>Kelola Menu &amp; Stok:</strong> tambah/edit/hapus menu, unggah foto baru, &amp; ubah status <em>Tersedia / Habis</em>.</li>
+          <li><strong>Kelola Promo &amp; Diskon:</strong> buat kode diskon nominal dan unggah banner promo/event untuk beranda.</li>
+          <li><strong>Ekspor Laporan:</strong> unduh rekap transaksi lengkap dalam format <strong>Excel (.xlsx / CSV)</strong> kapan saja.</li>
+        </ul>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-head">
+          <span class="feat-title">D. Aset Visual, Animasi &amp; Online</span>
+          <span class="badge badge-green">Sudah Termasuk</span>
+        </div>
+        <ul class="clean">
+          <li><strong>Generate Gambar Menu (FREE):</strong> pembuatan foto/visual menu profesional (maks. 30 menu awal).</li>
+          <li><strong>1 Set Video Intro Animasi Pertama (FREE):</strong> versi layar mobile (vertikal) &amp; layar desktop (horizontal).</li>
+          <li><strong>Branding Usaha:</strong> pasang logo, nama toko, alamat, jam buka, link Google Maps, WA kasir, &amp; QRIS statis pemilik.</li>
+          <li><strong>Setup Online Lengkap (FREE):</strong> domain tahun ke-1, hosting cepat (Cloudflare Pages), database cloud (Supabase), akun Owner &amp; Kasir, serta panduan pakai singkat.</li>
+        </ul>
+      </div>
+
+      <div class="feat-card full">
+        <div class="feat-head">
+          <span class="feat-title">E. Cara Kerja Real-Time Tanpa Perlu Aplikasi Berat</span>
+          <span class="badge badge-gold">Alur Sederhana</span>
+        </div>
+        <div class="flow-steps">
+          <div class="flow-item">
+            <div class="flow-num">1. Pelanggan Pesan</div>
+            Scan QR / buka link web dari HP, racik menu, lalu checkout (QRIS / Cash / WA).
+          </div>
+          <div class="flow-item">
+            <div class="flow-num">2. Masuk ke Kasir</div>
+            Order otomatis tampil di layar Kasir &amp; Dapur lengkap dengan suara notifikasi baru.
+          </div>
+          <div class="flow-item">
+            <div class="flow-num">3. Proses &amp; Selesai</div>
+            Kasir konfirmasi bayar &amp; ubah status: <em>Diterima → Dimasak → Siap → Selesai</em>.
+          </div>
+          <div class="flow-item">
+            <div class="flow-num">4. Laporan Owner</div>
+            Semua transaksi langsung terekap otomatis di Dashboard Pemilik &amp; siap ekspor Excel.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-strip">
+      <strong>Catatan Paket Non-Struk:</strong> Penawaran ini <strong>belum termasuk fitur cetak struk printer thermal</strong>, hardware (HP/tablet kasir &amp; printer), maupun integrasi QRIS dinamis otomatis (<em>payment gateway</em>). Fitur tersebut tetap bisa ditambahkan kapan saja sebagai <em>add-on</em> terpisah jika usaha sudah membutuhkan.
+    </div>
+
+    <div class="footer">
+      <span>Proposal Penawaran · Web Pemesanan &amp; Kasir Real-Time (All-In Rp2.000.000)</span>
+      <span>Halaman 1 dari 3</span>
+    </div>
+  </div>
+
+  <!-- ==================== HALAMAN 2 ==================== -->
+  <div class="page page-break">
+    <div class="sub-header">
+      <strong>Proposal Penawaran — Web Pemesanan &amp; Kasir Real-Time (Non-Struk)</strong>
+      <span>#QTO-2026-001 · Paket All-In Rp2.000.000</span>
+    </div>
+
+    <div class="section-title" style="margin-top:4px;">
+      <span class="sec-num">2</span>
+      Rincian Biaya, Tahun Berikutnya &amp; Pembagian Tanggung Jawab
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:23%;">Komponen</th>
+          <th style="width:16%;">Tahun ke-1</th>
+          <th style="width:19%;">Tahun ke-2 &amp; Seterusnya</th>
+          <th style="width:13%;">Ditanggung</th>
+          <th style="width:29%;">Penjelasan Singkat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Jasa Web, Kasir, Gambar Menu &amp; Video Intro</strong></td>
+          <td><span class="tag-dev">Termasuk</span><br/>(di Rp2.000.000)</td>
+          <td>Tidak ada<br/>(sekali bayar)</td>
+          <td><span class="tag-dev">Developer</span><br/>(awal)</td>
+          <td>Desain UI, koding web pelanggan, fitur kasir, dashboard owner, generate 30 gambar menu, &amp; video intro.</td>
+        </tr>
+        <tr>
+          <td><strong>Domain</strong><br/>(alamat link web)</td>
+          <td><span class="tag-dev">Termasuk</span><br/>(di Rp2.000.000)</td>
+          <td><span class="tag-owner">± Rp150–250rb/thn</span> (.com)<br/>atau ± Rp15–75rb (.my.id/.biz.id)</td>
+          <td><span class="tag-owner">Pemilik</span><br/>(tahun ke-2+)</td>
+          <td>Alamat unik toko di internet (contoh: <code>namatoko.com</code>). Tahun ke-1 sudah beres, perpanjangan oleh pemilik.</td>
+        </tr>
+        <tr>
+          <td><strong>Hosting Web</strong><br/>(Cloudflare Pages)</td>
+          <td><span class="tag-free">Rp0</span><br/>(Paket Gratis)</td>
+          <td><span class="tag-free">Rp0</span><br/>(Static unlimited)</td>
+          <td><span class="tag-free">Gratis</span></td>
+          <td>Menyimpan file web, foto, &amp; video intro agar online 24 jam dengan HTTPS aman dan bandwidth statis tanpa batas.</td>
+        </tr>
+        <tr>
+          <td><strong>Database Cloud</strong><br/>(Supabase Real-Time)</td>
+          <td><span class="tag-free">Rp0</span><br/>(Paket Gratis)</td>
+          <td><span class="tag-free">Rp0</span><br/>(Selama dalam kuota)</td>
+          <td><span class="tag-owner">Pemilik</span><br/>(jika upgrade)</td>
+          <td>Menyimpan menu, order, &amp; laporan secara real-time. Upgrade berbayar hanya jika kapasitas/cabang membesar.</td>
+        </tr>
+        <tr>
+          <td><strong>QRIS Pembayaran</strong></td>
+          <td><span class="tag-free">Rp0</span><br/>(Pakai milik toko)</td>
+          <td>Sesuai ketentuan<br/>bank/penyedia QRIS</td>
+          <td><span class="tag-owner">Pemilik</span></td>
+          <td>Memakai gambar <strong>QRIS statis</strong> yang sudah dimiliki pemilik — hemat biaya karena tanpa payment gateway.</td>
+        </tr>
+        <tr>
+          <td><strong>Perangkat Kasir</strong><br/>(HP/Tablet/Laptop)</td>
+          <td>Pakai perangkat<br/>yang sudah ada</td>
+          <td>—</td>
+          <td><span class="tag-owner">Pemilik</span></td>
+          <td>Cukup gunakan HP/tablet Android, iPad, atau laptop milik warung yang terhubung ke internet.</td>
+        </tr>
+        <tr>
+          <td><strong>Maintenance &amp; Update Baru</strong></td>
+          <td>Gratis garansi bug<br/><strong>30 hari</strong> awal</td>
+          <td>Sesuai kesepakatan<br/>(opsional/per request)</td>
+          <td><span class="tag-owner">Pemilik</span><br/>(opsional)</td>
+          <td>Perbaikan kendala awal gratis 30 hari. Tambah fitur baru atau rombak desain besar dihitung terpisah.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="info-strip">
+      <strong>Ringkasan Biaya Tahunan Kedepan:</strong> Untuk operasional normal 1 outlet, biaya wajib pemilik mulai tahun ke-2 <strong>hanya perpanjangan domain</strong> (± Rp150.000–Rp250.000/tahun untuk <code>.com</code>, atau lebih hemat dengan <code>.biz.id</code> / <code>.my.id</code>). Hosting &amp; database tetap <strong>Rp0/bulan</strong> selama pemakaian masih dalam kuota gratis.
+    </div>
+
+    <div class="section-title">
+      <span class="sec-num">3</span>
+      Skema Pembayaran (DP &amp; Pelunasan)
+    </div>
+
+    <div class="pay-grid">
+      <div class="pay-box">
+        <div class="pay-step">Tahap 1 · Down Payment (DP 50%)</div>
+        <div class="pay-amount">Rp1.000.000</div>
+        <div class="pay-desc">Dibayarkan saat <strong>sepakat/deal</strong> untuk mengunci <strong>harga promo Rp2.000.000 (dari Rp3.500.000)</strong> serta memulai integrasi database real-time, pembuatan aset menu &amp; video intro, kustomisasi kasir, &amp; pemesanan domain tahun ke-1.</div>
+      </div>
+      <div class="pay-box final">
+        <div class="pay-step">Tahap 2 · Pelunasan (50%)</div>
+        <div class="pay-amount">Rp1.000.000</div>
+        <div class="pay-desc">Dibayarkan setelah <strong>uji coba demo final disetujui</strong> (order pelanggan ↔ kasir real-time berjalan lancar) dan sebelum serah terima penuh akun Owner, Kasir, &amp; domain.</div>
+      </div>
+    </div>
+
+    <div class="bank-bar">
+      <div><strong>Pembayaran E-Wallet:</strong> No. <strong>085647129337</strong> · a.n. <strong>Rizki Aditia</strong></div>
+      <div style="color:var(--muted); font-size:7.6pt; white-space:nowrap;">Kirim bukti transfer ke WA 085289502033</div>
+    </div>
+
+    <div class="info-strip" style="margin-top:12px; background:var(--green-light); border-left-color:var(--green); color:#174D32;">
+      <strong>Transparan &amp; Aman:</strong> Akun domain dan sistem akan diserahkan dengan akses penuh setelah pelunasan. Tidak ada biaya langganan tersembunyi ke developer setelah serah terima — kecuali jika pemilik meminta penambahan fitur baru atau maintenance di luar masa garansi 30 hari.
+    </div>
+
+    <div class="footer" style="margin-top:18px;">
+      <span>Proposal Penawaran · Web Pemesanan &amp; Kasir Real-Time (All-In Rp2.000.000)</span>
+      <span>Halaman 2 dari 3</span>
+    </div>
+  </div>
+
+  <!-- ==================== HALAMAN 3 ==================== -->
+  <div class="page page-break">
+    <div class="sub-header">
+      <strong>Proposal Penawaran — Web Pemesanan &amp; Kasir Real-Time (Non-Struk)</strong>
+      <span>#QTO-2026-001 · Paket All-In Rp2.000.000</span>
+    </div>
+
+    <div class="section-title" style="margin-top:4px;">
+      <span class="sec-num">4</span>
+      Kebutuhan Data &amp; Batasan Paket
+    </div>
+
+    <div class="two-col">
+      <div class="mini-box">
+        <h4>Data yang Diperlukan Setelah DP</h4>
+        <ul class="clean">
+          <li>Logo usaha (jika ada) &amp; nama resmi toko.</li>
+          <li>Daftar menu final beserta harga &amp; kategorinya.</li>
+          <li>Alamat lengkap, jam buka, &amp; link Google Maps.</li>
+          <li>Gambar <strong>QRIS statis</strong> pemilik &amp; nomor WA kasir.</li>
+          <li>Pilihan nama domain yang diinginkan (mis. <code>namatoko.com</code>).</li>
+        </ul>
+      </div>
+      <div class="mini-box">
+        <h4>Bonus Free, Garansi &amp; Batasan</h4>
+        <ul class="clean">
+          <li><strong>Bebas Revisi Gratis:</strong> bebas revisi teks, harga, warna, tampilan, &amp; penyesuaian foto menu selama dalam cakupan paket.</li>
+          <li><strong>FREE Garansi perbaikan bug 30 hari</strong> sejak web resmi online.</li>
+          <li><strong>FREE Setup &amp; input menu awal</strong> maks. 30 menu (selanjutnya pemilik bisa tambah sendiri dari Dashboard Owner).</li>
+          <li><strong>Opsi Add-On di luar paket:</strong> cetak struk thermal, QRIS otomatis/payment gateway, manajemen HPP/bahan baku, atau multi-cabang.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <span class="sec-num">5</span>
+      Penjelasan Singkat (Mudah Dipahami Pemilik)
+    </div>
+
+    <div class="faq-grid">
+      <div class="faq-card">
+        <strong>Beda .com vs .biz.id / .my.id?</strong>
+        Secara fungsi &amp; kecepatan sama persis. <code>.com</code> paling umum &amp; kuat untuk branding (± Rp150–250rb/thn). <code>.biz.id</code> &amp; <code>.my.id</code> resmi Indonesia &amp; jauh lebih hemat (± Rp15–75rb/thn).
+      </div>
+      <div class="faq-card">
+        <strong>Kapasitas Cloud Gratis Seberapa Besar?</strong>
+        Database <strong>500 MB</strong> muat sekitar <strong>150.000–400.000+ transaksi</strong> (aman bertahun-tahun untuk 1 outlet). Storage <strong>1 GB</strong> muat ribuan foto menu terkompres.
+      </div>
+      <div class="faq-card">
+        <strong>Kapan Harus Bayar Hosting / DB?</strong>
+        Hanya jika usaha sudah <strong>sangat ramai / banyak cabang</strong> &amp; melewati batas kuota gratis (mis. Supabase Pro ± Rp400rb/bln). Untuk 1 outlet normal umumnya tetap Rp0.
+      </div>
+    </div>
+
+    <div class="note-strip" style="background:#F7F2EC; border-left-color:var(--espresso); color:#362922; margin-top:9px;">
+      <strong>Catatan Penting Database Gratis:</strong> Paket gratis Supabase akan otomatis masuk mode tidur (<em>pause</em>) jika tidak ada aktivitas/order sama sekali selama <strong>7 hari berturut-turut</strong> (misalnya warung tutup panjang), dan dapat diaktifkan kembali dengan 1 klik. Selama warung buka rutin tiap hari, sistem selalu aktif normal.
+    </div>
+
+    <div class="section-title">
+      <span class="sec-num">6</span>
+      Persetujuan Penawaran
+    </div>
+    <p style="margin:0 0 4px; font-size:8pt; color:var(--muted);">
+      Dengan menyetujui dokumen ini dan melakukan pembayaran DP sebesar <strong>Rp1.000.000</strong>, kedua belah pihak sepakat atas rincian fitur, biaya, pembagian tanggung jawab, serta batasan paket yang tertulis di atas.
+    </p>
+
+    <div class="sig-grid">
+      <div class="sig-box">
+        <div class="sig-role">Pihak Pertama (Pemilik / Customer)</div>
+        <div class="sig-space"></div>
+        <div class="sig-name">( Ssaem Lia / Warmindo Kekinian )</div>
+      </div>
+      <div class="sig-box">
+        <div class="sig-role">Pihak Kedua (Developer)</div>
+        <div class="sig-space"></div>
+        <div class="sig-name">( Rizki Aditia )</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>Dokumen sah tanpa tanda tangan basah bila disetujui via konfirmasi WhatsApp &amp; bukti transfer DP</span>
+      <span>Halaman 3 dari 3</span>
+    </div>
+  </div>
+
+</body>
+</html>
